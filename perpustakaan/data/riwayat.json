@@ -1,0 +1,28 @@
+[
+  {
+    "id_transaksi": "TRX7244",
+    "id_anggota": "AGT003",
+    "id_buku": "BK2438",
+    "judul_buku": "Game_mobil",
+    "tanggal_pinjam": "2026-12-01",
+    "jatuh_tempo": "2026-12-08",
+    "tanggal_kembali": null,
+    "status": "DIPINJAM",
+    "hari_terlambat": 0,
+    "minggu_terlambat": 0,
+    "denda": 0
+  },
+  {
+    "id_transaksi": "TRX8128",
+    "id_anggota": "AGT5394",
+    "id_buku": "BK2438",
+    "judul_buku": "Game_mobil",
+    "tanggal_pinjam": "2026-12-01",
+    "jatuh_tempo": "2026-12-08",
+    "tanggal_kembali": null,
+    "status": "DIPINJAM",
+    "hari_terlambat": 0,
+    "minggu_terlambat": 0,
+    "denda": 0
+  }
+]
