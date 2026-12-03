@@ -7,48 +7,51 @@ RIWAYAT_PATH = path_data("riwayat.json")
 
 def muat_riwayat() -> list[dict]:
     """Membaca seluruh data riwayat transaksi dari file JSON dan mengembalikannya sebagai list of dict."""
-    # Memanggil baca_json untuk mengambil isi RIWAYAT_PATH.
+    # Memanggil baca_json untuk mengambil isi file RIWAYAT_PATH.
     return baca_json(RIWAYAT_PATH)
 
 
 def catat_transaksi(transaksi: dict) -> None:
     """Menambahkan data transaksi baru ke riwayat lalu menyimpannya ke file JSON."""
-    # Memuat data riwayat yang sudah ada agar data lama tidak tertimpa.
+    # Memuat data riwayat yang sudah ada agar catatan lama tidak tertimpa.
     riwayat = muat_riwayat()
 
-    # Menambahkan dictionary transaksi baru ke akhir list, lalu menyimpan seluruh list ke riwayat.json.
+    # Menambahkan dictionary transaksi baru ke akhir list, lalu menyimpan seluruh list ke JSON.
     riwayat.append(transaksi)
     simpan_json(RIWAYAT_PATH, riwayat)
 
 
 def perbarui_transaksi(id_transaksi: str, data_baru: dict) -> bool:
     """Memperbarui data transaksi tertentu berdasarkan id_transaksi. Mengembalikan True jika berhasil."""
+    # Memuat seluruh data riwayat transaksi terlebih dahulu.
     riwayat = muat_riwayat()
 
     # Mencari transaksi yang memiliki id_transaksi sesuai.
     for item in riwayat:
-        # item.get("id_transaksi") aman dipakai meski kunci "id_transaksi" tidak ada pada suatu item.
+        # Menggunakan .get() agar aman jika kunci "id_transaksi" tidak ada pada suatu item.
         if item.get("id_transaksi") == id_transaksi:
-            # Memperbarui/menimpa field pada item dengan pasangan key-value dari data_baru
-            # (misalnya mengubah status menjadi "dikembalikan" dan mengisi tanggal_kembali serta denda).
+            # Menimpa/menambah field pada item dengan data terbaru (misalnya status, tanggal_kembali, atau denda).
             item.update(data_baru)
+
+            # Menyimpan perubahan ke file JSON lalu menandakan proses berhasil.
             simpan_json(RIWAYAT_PATH, riwayat)
             return True
 
-    # Mengembalikan False jika id_transaksi tidak ditemukan di dalam riwayat.
+    # Mengembalikan False jika id_transaksi tidak ditemukan.
     return False
 
 
 def tampilkan_riwayat() -> None:
     """Menampilkan seluruh riwayat transaksi dengan format yang mudah dibaca di terminal (CLI)."""
+    # Memuat seluruh data riwayat transaksi terbaru.
     riwayat = muat_riwayat()
 
-    # Jika belum ada transaksi (list kosong), beri pesan lalu hentikan fungsi lebih awal.
+    # Jika belum ada transaksi (list kosong), beri tahu pengguna lalu hentikan fungsi lebih awal.
     if not riwayat:
         print("Belum ada riwayat transaksi.")
         return
 
-    # Mencetak judul bagian dan detail tiap transaksi satu per satu.
+    # Mencetak header dan detail tiap transaksi satu per satu.
     print("\n--- RIWAYAT TRANSAKSI ---")
     for r in riwayat:
         print(

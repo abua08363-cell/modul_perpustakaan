@@ -51,6 +51,7 @@ def cari_anggota(id_anggota: str) -> dict[str, str] | None:
 
 def lihat_semua_anggota() -> None:
     """Menampilkan seluruh daftar anggota ke terminal (CLI)."""
+    # Memuat seluruh data anggota terbaru dari CSV.
     daftar = muat_anggota()
 
     # Jika list kosong (belum ada data atau file kosong), beri pesan lalu hentikan fungsi lebih awal.

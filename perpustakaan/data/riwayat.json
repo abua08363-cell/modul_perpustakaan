@@ -24,5 +24,18 @@
     "hari_terlambat": 0,
     "minggu_terlambat": 0,
     "denda": 0
+  },
+  {
+    "id_transaksi": "TRX8447",
+    "id_anggota": "AGT7725",
+    "id_buku": "BK1409",
+    "judul_buku": "gambar",
+    "tanggal_pinjam": "2026-12-03",
+    "jatuh_tempo": "2026-12-10",
+    "tanggal_kembali": null,
+    "status": "DIPINJAM",
+    "hari_terlambat": 0,
+    "minggu_terlambat": 0,
+    "denda": 0
   }
 ]

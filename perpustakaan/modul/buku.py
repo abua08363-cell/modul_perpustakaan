@@ -1,10 +1,10 @@
-# Mengambil fungsi bantu dari modul.utils untuk membaca/menulis CSV, membuat ID unik, dan mencari path file data.
+# Mengambil fungsi bantu dari modul.utils untuk baca/tulis CSV, membuat ID unik, dan menentukan lokasi file data.
 from modul.utils import baca_csv, buat_id_acak, path_data, simpan_csv
 
 # Menentukan lokasi file penyimpanan data buku (data/buku.csv).
 BUKU_PATH = path_data("buku.csv")
 
-# Mendefinisikan nama kolom wajib pada file buku.csv agar struktur data seragam.
+# Mendefinisikan nama kolom wajib pada file buku.csv agar struktur datanya seragam.
 FIELDNAMES = ["id_buku", "judul", "penulis", "stok"]
 
 
@@ -25,10 +25,7 @@ def tambah_buku(judul: str, penulis: str, stok: int) -> dict[str, str]:
     # Memuat data buku yang sudah ada agar tidak hilang saat ditambahkan data baru.
     daftar = muat_buku()
 
-    # Menyusun data buku baru:
-    # - id_buku dibuat otomatis dengan awalan "BK"
-    # - judul & penulis dibersihkan spasi berlebih di awal/akhir dengan .strip()
-    # - stok dipastikan minimal 0 (tidak negatif) dengan max(0, stok), lalu diubah ke string agar cocok dengan format CSV
+    # Menyusun data buku baru: ID diawali "BK", teks dirapikan dengan .strip(), dan stok minimal 0.
     buku_baru = {
         "id_buku": buat_id_acak("BK"),
         "judul": judul.strip(),
@@ -36,7 +33,7 @@ def tambah_buku(judul: str, penulis: str, stok: int) -> dict[str, str]:
         "stok": str(max(0, stok)),
     }
 
-    # Menambahkan buku_baru ke list, menyimpan perubahan ke file CSV, dan mengembalikannya.
+    # Menambahkan buku_baru ke list, menyimpan perubahan ke file CSV, lalu mengembalikannya.
     daftar.append(buku_baru)
     simpan_buku(daftar)
     return buku_baru
@@ -44,27 +41,33 @@ def tambah_buku(judul: str, penulis: str, stok: int) -> dict[str, str]:
 
 def cari_buku(keyword: str) -> list[dict[str, str]]:
     """Mencari buku berdasarkan kata kunci pada id_buku, judul, atau penulis (case-insensitive)."""
-    # Merapikan spasi dan mengubah kata kunci menjadi huruf kecil agar pencarian tidak sensitif huruf besar/kecil.
+    # Membersihkan spasi dan mengubah kata kunci ke huruf kecil agar pencarian tidak sensitif huruf besar/kecil.
     k = keyword.strip().lower()
+
+    # Mengambil seluruh data buku dari CSV.
     daftar = muat_buku()
 
-    # List comprehension: menyaring buku yang kata kuncinya muncul (substring) di ID buku, judul, atau penulis.
+    # Menyaring buku yang kata kuncinya muncul pada ID buku, judul, atau penulis.
     return [
-        b for b in daftar
-        if k in b["id_buku"].lower() or k in b["judul"].lower() or k in b["penulis"].lower()
+        b
+        for b in daftar
+        if k in b["id_buku"].lower()
+        or k in b["judul"].lower()
+        or k in b["penulis"].lower()
     ]
 
 
 def lihat_semua_buku() -> None:
     """Menampilkan seluruh daftar buku ke layar terminal (CLI)."""
+    # Memuat seluruh data buku terbaru dari CSV.
     daftar = muat_buku()
 
-    # Jika daftar kosong (belum ada buku), tampilkan pesan lalu keluar dari fungsi.
+    # Jika daftar kosong (belum ada buku), tampilkan pesan lalu keluar lebih awal.
     if not daftar:
         print("Belum ada data buku.")
         return
 
-    # Mencetak judul bagian dan setiap data buku dengan format yang mudah dibaca.
+    # Mencetak header dan setiap data buku dengan format yang rapi di terminal.
     print("\n--- DAFTAR BUKU ---")
     for b in daftar:
         print(f"[{b['id_buku']}] {b['judul']} - {b['penulis']} (Stok: {b['stok']})")
